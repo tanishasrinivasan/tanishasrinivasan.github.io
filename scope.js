@@ -22,7 +22,7 @@ for (const cv of document.querySelectorAll('.scope')) {
     const d = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
     if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
-    c.fillStyle = '#fff'; c.font = '500 18px "Familjen Grotesk",Arial,sans-serif'; c.fillText('Your hand', 0, 18); c.fillText('What the filter keeps, 4 to 12 Hz', 0, H * .56 + 18);
+    c.fillStyle = '#fff'; c.font = '400 16px "Besley",Georgia,serif'; c.fillText('Your hand', 0, 18); c.fillText('What the filter keeps, 4 to 12 Hz', 0, H * .56 + 18);
     const plot = (a, mid, amp, lw) => { c.strokeStyle = '#fff'; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath(); for (let i = 0; i < N; i++) { const X = i / (N - 1) * W, Y = mid - Math.max(-1, Math.min(1, a[i])) * amp; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); };
     plot(raw, H * .3, H * .2, 2); plot(out, H * .82, H * .17 * 2.2, 5);
   }

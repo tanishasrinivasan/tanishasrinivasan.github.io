@@ -10,9 +10,9 @@ const BW = 2.0, BH = 2.9, T = 0.09;          // board size in world units
 const PX = 1024, PY = Math.round(PX * BH / BW); // texture size
 const HOOK = 0.16;                            // slot centre, down from the top edge
 const RED = '#d10c12', TRACE = '#a8080e', GOLD = '#f6c35c', SILK = '#fffaf5';
-const FONT = '"Familjen Grotesk", "Helvetica Neue", Arial, sans-serif';
+const FONT = '"Besley", Georgia, serif';
 
-try { await document.fonts.load(`600 40px ${FONT}`); } catch (e) {}
+try { await document.fonts.load(`500 40px ${FONT}`); } catch (e) {}
 const photo = new Image();
 photo.src = 'img/me.webp';
 try { await photo.decode(); } catch (e) {}
@@ -76,7 +76,7 @@ function art(draw) {           // colour layer + metal layer, drawn together
   const gold = path => { c.fillStyle = GOLD; m.fillStyle = 'rgb(0,60,255)'; for (const k of [c, m]) { k.beginPath(); path(k); k.fill('evenodd'); } };
   const via = (x, y, r = 11) => { gold(k => { k.arc(x, y, r, 0, 7); k.closePath(); k.moveTo(x + r * .45, y); k.arc(x, y, r * .45, 0, 7); }); c.fillStyle = '#3a0506'; c.beginPath(); c.arc(x, y, r * .45, 0, 7); c.fill(); };
   const pad = (x, y, w, h, r = 4) => gold(k => k.roundRect(x, y, w, h, r));
-  const silk = (t, x, y, size, weight = 600, align = 'left') => { c.fillStyle = SILK; c.font = `${weight} ${size}px ${FONT}`; c.textAlign = align; c.letterSpacing = `${-size * .03}px`; c.fillText(t, x, y); };
+  const silk = (t, x, y, size, weight = 500, align = 'left') => { c.fillStyle = SILK; c.font = `${weight} ${size}px ${FONT}`; c.textAlign = align; c.letterSpacing = `${-size * .035}px`; c.fillText(t, x, y); };
   const box = (x, y, w, h, r = 6) => { c.strokeStyle = SILK; c.lineWidth = 4; c.beginPath(); c.roundRect(x, y, w, h, r); c.stroke(); };
   draw({ c, line, via, pad, silk, box, gold });
   return [tex(a), tex(b, false)];
@@ -96,8 +96,8 @@ const front = art(o => {
   line([[960, 130], [972, 160], [972, 1250], [900, 1330], [900, 1400]], 8);
   common(o);
   box(82, 182, 616, 736, 10);
-  silk('Tanisha', 92, 1070, 128); silk('Srinivasan', 92, 1182, 128);
-  silk('Physics and CS, USC', 96, 1262, 50, 500);
+  silk('Tanisha', 94, 1066, 112); silk('Srinivasan', 94, 1176, 112);
+  silk('Physics and CS, USC', 96, 1256, 46, 400);
   for (let i = 0; i < 8; i++) { box(776, 212 + i * 88, 78, 48, 4); pad(764, 222 + i * 88, 14, 28, 2); pad(852, 222 + i * 88, 14, 28, 2); }
   for (let i = 0; i < 9; i++) { pad(742, 1024 + i * 20, 24, 11, 2); pad(934, 1024 + i * 20, 24, 11, 2); pad(762 + i * 20, 1002, 11, 24, 2); pad(762 + i * 20, 1196, 11, 24, 2); }
   for (let i = 0; i < 4; i++) { pad(176 + i * 58, 1370, 34, 66, 17); pad(668 + i * 58, 1370, 34, 66, 17); }
@@ -111,10 +111,10 @@ const back = art(o => {
     via(x, 1010 + Math.abs(i) * 11, 9);
   }
   common(o);
-  silk('Hi, you', 92, 400, 150); silk('flipped it.', 92, 540, 150);
-  silk('I’m looking for a summer 2027', 98, 690, 58, 500);
-  silk('hardware internship.', 98, 758, 58, 500);
-  silk('tanishas@usc.edu', 98, 866, 58, 500);
+  silk('Hi, you', 92, 400, 132); silk('flipped it.', 92, 540, 132);
+  silk('I’m looking for a summer 2027', 98, 690, 50, 400);
+  silk('hardware internship.', 98, 756, 50, 400);
+  silk('tanishas@usc.edu', 98, 862, 50, 400);
 });
 
 /* ---------- board ---------- */
