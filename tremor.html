@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tremor Wearable, Tanisha Srinivasan</title>
+<meta name="description" content="This is a wristband that senses a hand tremor and works to reduce it.">
+<link rel="preload" href="fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="case">
+<div class="bar" style="--on:#fff"><a href="index.html">Tanisha Srinivasan</a><a href="index.html#work">All work</a></div>
+<header class="band tremor red" style="--field:#d3171c;--on:#fff">
+  <div class="words"><h1>Tremor Wearable</h1><div><p>This is a wristband that senses a hand tremor and works to reduce it. Shake your cursor (or a finger) here to see what it looks for.</p></div></div>
+  <div class="pic"><canvas class="scope" role="img" aria-label="Two live traces: your cursor’s motion, and the 4 to 12 hertz part of it that the wearable reacts to"></canvas></div>
+</header>
+<dl class="facts"><div><dt>Role</dt><dd>Hardware lead</dd></div><div><dt>Team</dt><dd>2 people, Pie-Fi at UC Santa Cruz</dd></div><div><dt>When</dt><dd>July to December 2025</dd></div><div><dt>Tools</dt><dd>Raspberry Pi Pico, C, SolidWorks</dd></div></dl>
+<main class="story">
+<section><h2>The problem</h2><div class="t"><p>A hand tremor makes everyday tasks like eating and writing difficult. We wanted to make something small that a person could wear on their wrist to help.</p></div></section><section><h2>The product</h2><div class="t"><p>The wristband measures how the hand is moving. When it detects a tremor, it turns on a small motor that works against the shaking.</p></div></section><section><h2>How it works</h2><div class="t"><p>Tremors shake the hand between 4 and 12 times per second, which is much faster than normal movement. I wrote code in C that looks only for that speed, so the motor does not turn on when someone is just moving their hand.</p><p>It runs on a Raspberry Pi Pico with a motion sensor.</p></div></section><section><h2>Testing</h2><div class="t"><p>We built four versions. We switched to a better motor, changed from an Arduino to the Pico, and improved the fit with 3D-printed cases that I designed in SolidWorks.</p><p>To see if it worked, we measured the tremor with the device on and with it off. The shaking was 35% smaller with it on.</p></div></section><section><h2>Demo Day</h2><div class="t"><p>We built this through Pie-Fi, the startup incubator at UC Santa Cruz. We showed the final version to more than 100 people at their Demo Day.</p></div></section>
+</main>
+<div class="nums"><div><b>35%</b><span>less shaking with the device on</span></div><div><b>4</b><span>versions built</span></div><div><b>100+</b><span>people saw it at Demo Day</span></div></div>
+
+<a class="next" href="fieldlog.html" style="--field:#b9bcc2;--on:#000"><small>Next project</small>FieldLog</a>
+<script src="scope.js"></script>
+<script data-goatcounter="https://tanishasrinivasan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
