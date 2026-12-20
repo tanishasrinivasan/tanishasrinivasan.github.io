@@ -97,8 +97,8 @@ a,button{text-underline-offset:.16em;text-decoration-thickness:.07em}
 @media(max-width:719px){
   #handle{touch-action:pan-y}.case .dexterra .pic{margin-top:0}
   .hero .say{grid-column:1/13}.hero .now{display:none}
-  .hero .top p{max-width:9.5em}
-  .hero nav{flex-direction:column;margin-top:8px;gap:0}.hero nav a{padding-block:5px;width:max-content}
+  .hero .top p{max-width:10em;font-size:17px}
+  .hero nav{flex-direction:column;margin-top:8px;gap:0}.hero nav a{padding-block:3px;width:max-content}
   .band{display:flex;flex-direction:column;min-height:0;gap:28px;padding-bottom:36px}
   .band .words{gap:18px}.band h2,.case .band h1{font-size:17.5vw}
   .band .pic{height:82vw;flex:none;align-self:stretch}
